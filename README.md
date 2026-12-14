@@ -1,5 +1,7 @@
 # CAS-WhatsNew
 
+## 1.1.5 — Changed display to 1 decimal place for menu version values
+
 ## 1.1.4 — Passed Code Review
 
 All 10 findings from the November 1, 2026 standalone package review are resolved across CAS-Help and CAS-WhatsNew. Version-read APIs now require `try`; see the API notes below.

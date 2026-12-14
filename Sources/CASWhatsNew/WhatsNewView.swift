@@ -2,9 +2,10 @@
      File: WhatsNewView.swift
    Author: Kevin Messina
   Created: Mar 19, 2021
- Modified: 11/01/2026 11:54 AM EST
-  Version: 3
-   Source: CODEX: (GPT-5) 🤖AI Code a portion or all of this code.
+ Modified: 12/14/2026 01:47 PM EST
+  Version: 5
+   Source: CLAUDE: (Opus 5.5) 🤖AI Code a portion or all of this code.
+           CODEX: (GPT-5) 🤖AI Code a portion or all of this code.
 
 ©2026 Creative App Solutions, LLC. - All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------
@@ -120,7 +121,7 @@ public struct WhatsNewView: View {
             
             Menu {
                 ForEach(versions, id: \.self) { item in
-                    Button("v\(item)\(item == currentVersion ?" (Current)" :"")") {
+                    Button("v\(item.formatted(.number.precision(.fractionLength(1))))\(item == currentVersion ?" (Current)" :"")") {
                         currentVersion = item
                         filterVersions()
                     }
@@ -238,13 +239,13 @@ public struct WhatsNewView: View {
                                     currentVersion = versions[0]
                                     filterVersions()
                                 } label: {
-                                    Text("v\(versions[0])")
+                                    Text("v\(versions[0].formatted(.number.precision(.fractionLength(1))))")
                                 }
                             }
                             
                             Section(header: Text("PRIOR VERSIONS")) {
                                 ForEach(versions.filter { $0 != versions.first }, id: \.self) { item in
-                                    Button("v\(item)") {
+                                    Button("v\(item.formatted(.number.precision(.fractionLength(1))))") {
                                         currentVersion = item
                                         filterVersions()
                                     }
